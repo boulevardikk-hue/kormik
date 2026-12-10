@@ -383,6 +383,74 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 .b-up{background:var(--gold);color:#2a1d00}
 .b-again{background:var(--hero);color:#071a3a}
 @media (prefers-reduced-motion:reduce){.float,.spark{animation-duration:.01s}}
+
+/* ===== чёрный дизайн ===== */
+#menu,#auction,#upgrade,.tabbar,.sheet{--bg:#0a0a0a;--bg2:#0a0a0a;--panel:#121212;--line:#333;--text:#f4f4f4;--mute:#9a9a9a;--gold:#f4f4f4}
+#menu,#auction,#upgrade{background:#0a0a0a;color:#f4f4f4}
+.uic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+#auction .au-top{display:flex;justify-content:space-between;align-items:center}
+#auction .au-title{font-size:28px;font-weight:800;color:#fff;text-shadow:none}
+#auction .au-pts{display:flex;align-items:center;gap:8px;border:1px solid #555;border-radius:99px;padding:6px 14px;font-size:16px;color:#fff}
+#auction .au-pts b{color:#fff}
+#auction .au-hbtn{display:none}
+#auction #auLots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+#auction .lot2,#auction .lot2:nth-child(2n){padding:0;background:#0d0d0d;border:1px solid #333;border-radius:20px;box-shadow:none;min-width:0}
+#auction .lot2 .l2-in,#auction .lot2:nth-child(2n) .l2-in{background:none;box-shadow:none;border-radius:20px;padding:9px;display:flex;flex-direction:column;align-items:center}
+.l2-top{width:100%;display:flex;justify-content:space-between;align-items:center;gap:4px}
+#auction .l2-h{width:auto;background:#222;border-radius:99px;padding:5px 8px;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.l2-mark{background:none;color:#fff;font-size:17px;padding:4px}
+#auction .l2-avw{margin-top:8px}
+#auction .l2-avw:before{display:none}
+#auction .av.l2-ava{width:88px;height:88px;border-radius:24px;border:1.5px solid #eee;box-shadow:none;background-color:#222}
+#auction .av.l2-ava.none{background:none;border:1.5px dashed #777;color:#777}
+#auction .l2-name{display:block;margin-top:8px;font-size:15px;font-weight:700;color:#fff}
+#auction .l2-id{color:#bbb;font-size:11px;font-weight:500;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.l2-bank,#auction .l2-tm,#auction .l2-auto{width:100%;margin-top:7px;background:#171717;border:1px solid #2c2c2c;border-radius:16px}
+.l2-bank{padding:5px 4px}
+.l2-bank>div:first-child{display:flex;justify-content:center;align-items:center;gap:7px;font-size:18px}
+.l2-bank span{font-size:11px;color:#999}
+#auction .l2-pot{margin:0;font:800 25px system-ui;color:#fff;text-shadow:none}
+#auction .l2-potl{color:#999;font-weight:500}
+.l2-potl em{font-style:normal;color:#fff;font-weight:800}
+#auction .l2-tm,#auction .l2-tm.wait{display:flex;justify-content:center;align-items:center;gap:7px;min-height:36px;padding:6px 3px;font:600 11.5px system-ui;color:#eee;white-space:nowrap}
+#auction .l2-tm:before{content:"";width:15px;height:15px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat}
+#auction .l2-tm.run{font:800 20px system-ui;background:#222;color:#fff}
+#auction .l2-tm.urgent{font:800 20px system-ui;background:#3a1414;border-color:#e5484d;color:#ff6b6f}
+#auction .l2-bid,#auction .l2-bid:disabled,#auction .lot2.mine .l2-bid:disabled{margin-top:8px;background:#ececec;color:#0a0a0a;border:0;border-radius:18px;font-size:15px;padding:8px 3px}
+#auction .l2-bid small{display:flex;justify-content:center;align-items:center;gap:4px;font-size:15px;font-weight:800;opacity:1}
+#auction .l2-bid:disabled:not(:first-child){opacity:1}
+#auction .lot2:not(.mine) .l2-bid:disabled{opacity:.45}
+#auction .l2-auto,#auction .l2-auto.on{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:8px 8px;color:#eee;background:#171717;border:1px solid #2c2c2c;font-size:11px;font-weight:600}
+.l2-auto .uic{font-size:15px}
+.sw{width:26px;height:15px;border-radius:99px;background:#444;position:relative;flex:none}
+.sw:after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:#aaa;transition:.2s}
+.l2-auto.on .sw{background:#eee}
+.l2-auto.on .sw:after{left:13px;background:#0a0a0a}
+#auction .l2-last{margin:6px 0 0;font-size:10px;color:#999;font-weight:500;white-space:normal}
+#auction .chat{background:#0d0d0d;border:1px solid #333;border-radius:20px}
+#auction .chat-h{font-size:20px}
+#auction .chat-list{height:190px}
+#auction .cm .cb,#auction .cm.me .cb{background:#1a1a1a;border:1px solid #2c2c2c}
+#auction .cm .cn{color:#fff}
+#auction .chat-in input{background:#111;border-color:#444}
+#auction .chat-in button,#goBtn{background:#ececec;color:#0a0a0a;box-shadow:none;border:0}
+#app .tabbar{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));background:#0d0d0d;border:1px solid #333;border-radius:99px;padding:3px}
+#app .tabbar button{border-radius:99px;color:#fff;font-size:12px;font-weight:500}
+#app .tabbar button .uic{font-size:22px}
+#app .tabbar button.act{background:#262626;color:#fff}
+#menu{overflow:auto;padding-bottom:90px}
+#auction .au-body{padding-bottom:96px}
+#menu #goBtn{width:auto;align-self:stretch}
+#menu .ava,#menu .m-chip,#menu .snd{background-color:#171717;border:1px solid #444;color:#fff;box-shadow:none}
+#menu .pid{color:#999}
+#menu .hcard,#menu .coll,#menu .m-chip:not(.m-pts){display:none}
+#menu>*{flex:none}
+#goBtn,.pf-btn,#tcBtn,.pf-rules{margin:14px 16px 0}
+#goBtn{border-radius:18px;padding:15px;font-size:16px;animation:none;text-shadow:none}
+.pf-btn{padding:14px;border-radius:18px;background:#171717;border:1px solid #333;color:#fff;font-weight:700}
+#tcBtn{display:flex;justify-content:center}
+.pf-rules{background:#121212;border:1px solid #333;border-radius:18px;padding:14px;font-size:13px;color:#bbb;line-height:1.45}
+.pf-rules summary{color:#fff;font-weight:700}
 </style>
 </head>
 <body>
@@ -411,7 +479,10 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
       <div class="mc"><img class="lock" src="" data-hero alt=""><em>СКОРО</em></div>
       <div class="mc"><img class="lock" src="" data-hero alt=""><em>СКОРО</em></div>
     </div>
-    <button class="go4" id="goBtn">В БОЙ ⚔️</button>
+    <button class="go4" id="goBtn">Заработать очки в бою</button>
+    <button class="pf-btn" id="pfUp">Прокачка героя</button>
+    <div id="tcBtn"></div>
+    <details class="pf-rules"><summary>Как работает аукцион</summary><p>Очки зарабатываются в игре, купить или вывести их нельзя. Каждая ставка стоит очков. После второй ставки запускается таймер на минуту, каждая новая ставка добавляет 5 секунд, но не больше минуты. Кто поставил последним, забирает банк минус 10%.</p></details>
     <button class="adm-open" id="admOpen">Админ-панель</button>
   </section>
 
@@ -524,11 +595,9 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
   <section id="auction" class="screen">
     <div class="au-top">
       <div class="au-title">Аукцион</div>
-      <div class="au-pts">Очки: <b id="auPts">0</b></div>
+      <div class="au-pts"><svg class="uic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l4 6-10 11L2 10z M2 10h20 M9 4l-2 6 5 11 5-11-2-6"/></svg><b id="auPts">0</b></div>
     </div>
     <div class="au-body">
-      <div id="tcBtn" style="display:flex;justify-content:center;margin:0 0 10px"></div>
-      <div class="au-rules">Очки зарабатываются в игре, купить или вывести их нельзя. Каждая ставка стоит очков. После второй ставки запускается таймер на минуту, каждая новая ставка добавляет 5 секунд, но не больше минуты. Кто поставил последним, забирает банк минус 10%.</div>
       <button class="au-hbtn" id="histOpen">📜 История</button>
       <div id="auLots"></div>
       <div class="chat" id="chat">
@@ -562,9 +631,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
   </div>
 
   <nav class="tabbar" id="tabbar">
-    <button data-s="menu"><span class="ti">⚔️</span><span>Бой</span></button>
-    <button data-s="upgrade"><span class="ti">⬆️</span><span>Прокачка</span></button>
-    <button data-s="auction"><span class="ti">🔨</span><span>Аукцион</span></button>
+    <button data-s="menu"><svg class="uic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4 3.500-7 8-7s8 3 8 7z"/></svg><span>Профиль</span></button>
+    <button data-s="auction"><svg class="uic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3l8 8-3 3-8-8z M12.500 11.500L4 20"/></svg><span>Аукцион</span></button>
   </nav>
 
   <div class="sheet" id="topup">
@@ -1535,6 +1603,7 @@ $('#resetBtn').onclick=function(){
 };
 
 /* ---------- аукцион ---------- */
+var ICO={crown:'<svg class="uic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M3 18h18l1-11-5.500 4L12 4l-4.500 7L2 7z M4 21h16"/></svg>',robot:'<svg class="uic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4 M2 13v3 M22 13v3 M9 13v1 M15 13v1 M9 17h6"/></svg>',coins:'<svg class="uic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.700 3 3 7 3s7-1.300 7-3V6 M5 10c0 1.700 3 3 7 3s7-1.300 7-3 M5 14c0 1.700 3 3 7 3s7-1.300 7-3"/></svg>',mark:'<svg class="uic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>'};
 var CH={timer:0,msgs:[],last:0,busy:false,sending:false};
 var AU={timer:0,tick:0,off:0,state:null,prevLeader:{},seenWin:{},busy:false,on:false};
 function avHTML(photo,name,cls,extra){
@@ -1561,21 +1630,22 @@ function auRender(st){
     var changed=lead&&AU.prevLeader[l.id]!==undefined&&AU.prevLeader[l.id]!==lead.tg_id;
     var payout=Math.floor(l.pot*0.9);
     var ava=lead?avHTML(lead.photo,lead.name,'l2-ava',changed?'pop':''):'<span class="av l2-ava none">?</span>';
-    var who=lead?'<div class="l2-name">'+(mine?'👑 Ты':'👑 '+esc(lead.name||'Игрок'))+'</div><div class="l2-id">'+(lead.username?'@'+esc(lead.username):'ID '+lead.tg_id)+'</div>'
-               :'<div class="l2-name dim">Ставок нет</div><div class="l2-id">будь первым!</div>';
+    var who=lead?'<div class="l2-name">'+(mine?ICO.crown+' Ты':ICO.crown+' '+esc(lead.name||'Игрок'))+'</div><div class="l2-id">'+(lead.username?'@'+esc(lead.username):'ID '+lead.tg_id)+'</div>'
+               :'<div class="l2-name">Ставок нет</div><div class="l2-id">будь первым!</div>';
     var can=!mine&&S.points>=l.min_bid;
     var btn=mine?'Ты лидер':(S.points<l.min_bid?'Нужно '+l.min_bid:'Сделать ставку');
-    var auto=l.my_auto>0?'🤖 Автоставка: ВКЛ':'Автоставка: ВЫКЛ';
-    var last=l.last_winner?'<div class="l2-last">🏆 '+esc(l.last_winner.name||'Игрок')+' +'+l.last_winner.payout+'</div>':'<div class="l2-last">&nbsp;</div>';
+    var auto=ICO.robot+'<span>Автоставка</span><i class="sw"></i>';
+    var last=l.last_winner?'<div class="l2-last">Прошлый победитель: '+esc(l.last_winner.name||'Игрок')+' +'+l.last_winner.payout+'</div>':'';
     return '<div class="lot2'+(l.ends_at?' hot':'')+(mine?' mine':'')+'"><div class="l2-in">'+
-      '<div class="l2-h">'+esc(l.title)+'</div>'+last+
-      '<div class="l2-avw'+(lead?' on':'')+'">'+ava+'</div>'+who+
-      '<div class="l2-pot">'+l.pot+'</div><div class="l2-potl">'+(l.pot?'в банке · получит '+payout:'в банке')+'</div>'+
+      '<div class="l2-top"><div class="l2-h">'+esc(l.title)+'</div><button class="l2-mark" aria-label="История">'+ICO.mark+'</button></div>'+
+      '<div class="l2-avw">'+ava+'</div>'+who+
+      '<div class="l2-bank"><div><span>Банк</span>'+ICO.coins+'<b class="l2-pot">'+l.pot+'</b></div><div class="l2-potl">'+(l.pot?'в банке • получит <em>'+payout+'</em>':'в банке')+'</div></div>'+
       '<div class="l2-tm lot-timer" data-end="'+(l.ends_at||'')+'" data-bids="'+l.bids+'"></div>'+
-      '<button class="lot-bid l2-bid" data-lot="'+l.id+'"'+(can?'':' disabled')+'>'+btn+'<small>'+l.min_bid+' 💰</small></button>'+
-      '<button class="l2-auto'+(l.my_auto>0?' on':'')+'" data-auto="'+l.id+'">'+auto+'</button>'+
+      '<button class="lot-bid l2-bid" data-lot="'+l.id+'"'+(can?'':' disabled')+'>'+btn+'<small>'+ICO.coins+l.min_bid+'</small></button>'+
+      '<button class="l2-auto'+(l.my_auto>0?' on':'')+'" data-auto="'+l.id+'">'+auto+'</button>'+last+
       '</div></div>';
   }).join('');
+  Array.prototype.forEach.call(box.querySelectorAll('.l2-mark'),function(b){b.onclick=function(){$('#histOpen').click();};});
   Array.prototype.forEach.call(box.querySelectorAll('.l2-auto'),function(b){
     b.onclick=function(){auAutoOpen(parseInt(b.dataset.auto,10));};});
   st.lots.forEach(function(l){
@@ -1598,7 +1668,7 @@ function auTimers(){
   Array.prototype.forEach.call(document.querySelectorAll('.lot-timer'),function(t){
     var end=t.dataset.end,bids=+t.dataset.bids;
     t.classList.remove('run','urgent','wait');
-    if(!end){t.textContent=bids===1?'ждём 2-ю ставку':'нет ставок';t.classList.add('wait');return;}
+    if(!end){t.textContent=bids===1?'Ждём 2-ю ставку':'Нет ставок';t.classList.add('wait');return;}
     var s=Math.ceil((Date.parse(end)-now)/1000);
     if(s<=0){t.textContent='Итоги…';t.classList.add('wait');return;}
     t.textContent=Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);
@@ -1780,6 +1850,7 @@ function splashDone(){
 }
 renderMenu();
 show('auction');
+$('#pfUp').onclick=function(){$('#hcard').click();};
 try{new TON_CONNECT_UI.TonConnectUI({manifestUrl:new URL('tonconnect-manifest.json',location.href).href,buttonRootId:'tcBtn',language:'ru'});}
 catch(e){$('#tcBtn').textContent='Кошелёк сейчас недоступен';}
 $('#goBtn').disabled=true;
