@@ -68,7 +68,7 @@ button{cursor:pointer}button:disabled{cursor:default}
 .pf{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 0}
 .pf .av{width:88px;height:88px;font-size:34px;border:1.5px solid #eee}
 .pf b{font-size:20px}.pf small,.muted{color:#999;font-size:12px}
-.box{margin-top:12px;font-size:14px;line-height:1.5}.box.row{padding:12px 16px}
+.box{margin-top:12px;font-size:14px;line-height:1.5}.box.row{padding:12px 16px}.deposit-address{display:block;overflow-wrap:anywhere;margin:8px 0;padding:10px;border-radius:10px;background:#111;font-size:12px;color:#ddd}.deposit-note{margin-top:8px;color:#aaa;font-size:12px}.deposit-copy{width:100%;padding:10px;border-radius:12px;background:#ececec;color:#0a0a0a;font-weight:700}
 #tcBtn{display:flex;justify-content:center;margin-top:6px}
 .btn{width:100%;margin-top:12px;padding:13px;border-radius:18px;background:#171717;border:1px solid #333;font-weight:700}
 .btn.main{background:#ececec;color:#0a0a0a}
@@ -107,6 +107,7 @@ button{cursor:pointer}button:disabled{cursor:default}
     <div class="pf"><span class="av" id="ava"></span><b id="pname"></b><small id="pid"></small></div>
     <div class="box row">Очки <b id="pts">0</b></div>
     <div class="box"><div id="tcBtn"></div></div>
+    <div class="box"><b>Пополнение Gram</b><div class="deposit-address" id="depositAddress">UQCqC_qjJLM-mE8OqNCtd5Ri7I6tzUIU5ahXqnSAEOUiX4Cc</div><button class="deposit-copy" id="copyDepositAddress">Скопировать адрес</button><div class="deposit-note">Переведите Gram на адрес выше. В комментарии укажите ваш Telegram ID: <b id="depositTgId">—</b>. Зачисление выполняется администратором вручную; автоматическое пополнение пока не подключено.</div></div>
     <div class="box"><b>Как работает аукцион</b><br>Каждая ставка стоит очков. Очки нельзя купить или вывести. После второй ставки запускается таймер на минуту, каждая новая ставка добавляет 5 секунд, но не больше минуты. Кто поставил последним, получает банк очков минус 10%.</div>
     <button class="btn" id="admOpen">Админ-панель</button>
   </section>
