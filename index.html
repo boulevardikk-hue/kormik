@@ -158,6 +158,12 @@ button{cursor:pointer}button:disabled{cursor:default}
       <button class="btn" id="vLeave">Выйти</button>
     </div>
     <div class="box" id="vBan" style="display:none">Доступ к голосу закрыт.</div>
+    <div class="box" id="vDiag">
+      <b>Диагностика</b>
+      <p class="muted" style="margin-top:6px">Покажет, поддерживает ли это окно Telegram голос. Данные никуда не отправляются.</p>
+      <button class="btn" id="vDiagBtn">Проверить</button>
+      <pre id="vDiagOut" class="muted" style="white-space:pre-wrap;margin-top:8px;font-size:12px"></pre>
+    </div>
   </section>
   <nav class="tabbar" id="tabbar">
     <button data-s="menu"><svg class="uic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4 3.500-7 8-7s8 3 8 7z"/></svg><span>Профиль</span></button>
@@ -393,6 +399,28 @@ function vcall(action,extra){
 }
 var V={room:null,paid:false,banned:false,admin:false,micOn:false};
 function vShow(id){['vOff','vBuy','vJoin','vRoom','vBan'].forEach(function(x){$('#'+x).style.display=x===id?'block':'none';});}
+
+$('#vDiagBtn')&&($('#vDiagBtn').onclick=async function(){
+  var o=[],w=window,n=navigator,T=w.Telegram&&w.Telegram.WebApp;
+  var yn=function(x){return x?'да':'НЕТ'};
+  o.push('Telegram: '+(T?(T.platform+' / v'+T.version):'нет'));
+  o.push('Система: '+(n.userAgent.match(/(iPhone OS|Android|Windows NT|Mac OS X)[ _0-9.]*/)||['?'])[0]);
+  o.push('Безопасный контекст: '+yn(w.isSecureContext));
+  o.push('RTCPeerConnection: '+yn(w.RTCPeerConnection||w.webkitRTCPeerConnection));
+  o.push('mediaDevices: '+yn(n.mediaDevices));
+  o.push('getUserMedia: '+yn(n.mediaDevices&&n.mediaDevices.getUserMedia));
+  o.push('AudioContext: '+yn(w.AudioContext||w.webkitAudioContext));
+  o.push('MediaRecorder: '+yn(w.MediaRecorder));
+  try{o.push('LiveKit поддерживается: '+yn(w.LivekitClient&&LivekitClient.isBrowserSupported()))}catch(e){o.push('LiveKit: ошибка '+e.message)}
+  $('#vDiagOut').textContent=o.join('\n')+'\nМикрофон: проверяю...';
+  var r;
+  try{
+    var st=await n.mediaDevices.getUserMedia({audio:true});
+    st.getTracks().forEach(function(t){t.stop()});
+    r='разрешён';
+  }catch(e){r='ошибка: '+(e.name||'')+' '+(e.message||'')}
+  $('#vDiagOut').textContent=o.join('\n')+'\nМикрофон: '+r;
+});
 function vRefresh(){
   if(!ONLINE){vShow('vOff');return Promise.resolve();}
   return vcall('status').then(function(j){
