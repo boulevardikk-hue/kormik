@@ -6,6 +6,7 @@
 <title>Аукцион</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <script src="https://unpkg.com/@tonconnect/ui@6.2.1/dist/tonconnect-ui.min.js"></script>
+<script src="https://unpkg.com/livekit-client@2.26.3/dist/livekit-client.umd.js"></script>
 <style>:root{--clock:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:#0a0a0a;color:#f4f4f4;font-family:system-ui,-apple-system,sans-serif}
@@ -85,6 +86,11 @@ button{cursor:pointer}button:disabled{cursor:default}
 .mact button{padding:12px;border-radius:14px;background:#1c1c1c}.mact .warn{color:#ff6b6f}
 #toast{position:absolute;left:16px;right:16px;bottom:96px;background:#222;border:1px solid #555;border-radius:14px;padding:12px;font-size:14px;z-index:20;display:none}
 #toast.on{display:block}
+.v-p{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #222}
+.v-p .av{width:34px;height:34px;font-size:14px;border:2px solid transparent}
+.v-p.talk .av{border-color:#eee}.v-p .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v-p button{font-size:12px;color:#ff6b6f;padding:4px 6px}
+.v-p .off{color:#999;font-size:12px}
 </style>
 </head>
 <body>
@@ -131,9 +137,32 @@ button{cursor:pointer}button:disabled{cursor:default}
     </div>
   </div>
 
+  <section id="voice" class="screen">
+    <div class="au-top"><div class="au-title">Голос</div></div>
+    <div class="box" id="vOff">Откройте приложение из Telegram, чтобы пользоваться голосовой комнатой.</div>
+    <div class="box" id="vBuy" style="display:none">
+      <b>Голосовая комната</b>
+      <p class="muted" style="margin-top:6px">Разговор с другими участниками. Доступ покупается один раз и остаётся навсегда.</p>
+      <button class="btn main" id="vBuyBtn">Купить доступ за 100 ⭐</button>
+      <div class="muted" style="margin-top:8px">Если вернуть Stars, доступ закроется.</div>
+    </div>
+    <div class="box" id="vJoin" style="display:none">
+      <b>Голосовая комната</b>
+      <label class="muted" style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="vAge"> Мне есть 18 лет и я согласен с правилами комнаты: без оскорблений, спама и рекламы.</label>
+      <button class="btn main" id="vJoinBtn">Войти в комнату</button>
+    </div>
+    <div class="box" id="vRoom" style="display:none">
+      <div class="row" style="border:0;padding:0"><b>В комнате</b><span class="muted" id="vCount"></span></div>
+      <div id="vList"></div>
+      <button class="btn main" id="vMic">Включить микрофон</button>
+      <button class="btn" id="vLeave">Выйти</button>
+    </div>
+    <div class="box" id="vBan" style="display:none">Доступ к голосу закрыт.</div>
+  </section>
   <nav class="tabbar" id="tabbar">
     <button data-s="menu"><svg class="uic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4 3.500-7 8-7s8 3 8 7z"/></svg><span>Профиль</span></button>
     <button data-s="auction"><svg class="uic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3l8 8-3 3-8-8z M12.500 11.500L4 20"/></svg><span>Аукцион</span></button>
+    <button data-s="voice"><svg class="uic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0 M12 18v3"/></svg><span>Голос</span></button>
   </nav>
   <div id="toast"></div>
 </div>
@@ -353,7 +382,77 @@ function show(id){
   document.querySelectorAll('.screen').forEach(function(e){e.classList.toggle('on',e.id===id);});
   document.querySelectorAll('#tabbar button').forEach(function(b){b.classList.toggle('act',b.dataset.s===id);});
   auctionActive(id==='auction');
+  if(id==='voice'&&!V.room)vRefresh();
 }
+/* ---------- голосовая комната ---------- */
+var VOICE_URL=API_URL.replace(/\/api$/,'/voice');
+function vcall(action,extra){
+  return fetch(VOICE_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({action:action,initData:INIT},extra||{}))})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok)throw new Error(j.error||('Ошибка сервера ('+r.status+')'));return j;});},
+      function(){throw new Error('Нет связи с сервером. Проверь интернет или VPN.');});
+}
+var V={room:null,paid:false,banned:false,admin:false,micOn:false};
+function vShow(id){['vOff','vBuy','vJoin','vRoom','vBan'].forEach(function(x){$('#'+x).style.display=x===id?'block':'none';});}
+function vRefresh(){
+  if(!ONLINE){vShow('vOff');return Promise.resolve();}
+  return vcall('status').then(function(j){
+    V.paid=j.paid;V.banned=j.banned;V.admin=j.admin;
+    if(V.room)vShow('vRoom');else if(j.banned)vShow('vBan');else if(j.paid||j.admin)vShow('vJoin');else vShow('vBuy');
+  },function(e){toast(e.message);});
+}
+function vRender(){
+  var r=V.room;if(!r)return;
+  var all=[r.localParticipant].concat(Array.from(r.remoteParticipants.values()));
+  $('#vCount').textContent=all.length;
+  $('#vList').innerHTML='';
+  all.forEach(function(p){
+    var d=document.createElement('div');d.className='v-p'+(p.isSpeaking?' talk':'');
+    var nm=(p.name||'Игрок')+(p===r.localParticipant?' (ты)':'');
+    d.innerHTML='<span class="av">'+esc((p.name||'И').charAt(0).toUpperCase())+'</span><span class="nm">'+esc(nm)+'</span>'+(p.isMicrophoneEnabled?'':'<span class="off">микрофон выкл.</span>');
+    if(V.admin&&p!==r.localParticipant){
+      var k=document.createElement('button');k.textContent='Выгнать';k.onclick=function(){vcall('admin',{op:'kick',tg_id:Number(p.identity)}).then(function(){toast('Участник удалён');},function(e){toast(e.message);});};
+      var b=document.createElement('button');b.textContent='Блок';b.onclick=function(){vcall('admin',{op:'ban',tg_id:Number(p.identity)}).then(function(){toast('Доступ закрыт');},function(e){toast(e.message);});};
+      d.appendChild(k);d.appendChild(b);
+    }
+    $('#vList').appendChild(d);
+  });
+  $('#vMic').textContent=V.micOn?'Выключить микрофон':'Включить микрофон';
+}
+function vLeaveUi(){
+  document.querySelectorAll('audio[data-lk]').forEach(function(a){a.remove();});
+  V.room=null;V.micOn=false;vRefresh();
+}
+$('#vBuyBtn').onclick=function(){
+  vcall('buy').then(function(j){
+    if(!(tg&&tg.openInvoice)){toast('Обнови Telegram, чтобы оплатить Stars.');return;}
+    tg.openInvoice(j.link,function(st){
+      if(st!=='paid'){if(st==='failed')toast('Оплата не прошла');return;}
+      toast('Оплачено, открываю доступ…');
+      var n=0;(function poll(){vRefresh().then(function(){if(!V.paid&&++n<10)setTimeout(poll,1500);});})();
+    });
+  },function(e){toast(e.message);});
+};
+$('#vJoinBtn').onclick=function(){
+  if(!$('#vAge').checked){toast('Подтвердите, что вам есть 18 лет.');return;}
+  if(!window.LivekitClient){toast('Не загрузился модуль голоса. Проверь интернет.');return;}
+  var LK=window.LivekitClient;
+  vcall('token').then(function(j){
+    var room=new LK.Room();V.room=room;
+    room.on(LK.RoomEvent.TrackSubscribed,function(t){if(t.kind==='audio'){var el=t.attach();el.setAttribute('data-lk','1');document.body.appendChild(el);}});
+    room.on(LK.RoomEvent.TrackUnsubscribed,function(t){t.detach().forEach(function(e){e.remove();});});
+    [LK.RoomEvent.ParticipantConnected,LK.RoomEvent.ParticipantDisconnected,LK.RoomEvent.ActiveSpeakersChanged,LK.RoomEvent.TrackMuted,LK.RoomEvent.TrackUnmuted,LK.RoomEvent.LocalTrackPublished,LK.RoomEvent.LocalTrackUnpublished]
+      .forEach(function(ev){room.on(ev,vRender);});
+    room.on(LK.RoomEvent.Disconnected,function(){if(V.room===room){toast('Вы вышли из комнаты');vLeaveUi();}});
+    return room.connect(j.url,j.token).then(function(){return room.startAudio();}).then(function(){vShow('vRoom');vRender();});
+  }).catch(function(e){V.room=null;toast(e.message||'Не удалось войти в комнату');});
+};
+$('#vMic').onclick=function(){
+  var r=V.room;if(!r)return;
+  r.localParticipant.setMicrophoneEnabled(!V.micOn).then(function(){V.micOn=!V.micOn;vRender();},
+    function(){toast('Нет доступа к микрофону. Разрешите его в настройках Telegram.');});
+};
+$('#vLeave').onclick=function(){if(V.room){var r=V.room;V.room=null;r.disconnect();}vLeaveUi();};
+
 /* ---------- админ: игроки и начисление очков ---------- */
 var admPlayers=[],admQT=0;
 function admLoad(){
